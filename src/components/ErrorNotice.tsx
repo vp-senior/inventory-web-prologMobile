@@ -1,25 +1,28 @@
+import { Button, Callout, Flex } from "@radix-ui/themes";
+import { Zap } from "lucide-react";
 import { ApiError } from "@/lib/api";
 
 export function ErrorNotice({ error, onRetry }: { error: unknown; onRetry: () => void }) {
   const apiError = error instanceof ApiError ? error : null;
 
   return (
-    <div role="alert" className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
-      <p className="font-semibold">
+    <Callout.Root color="red" variant="surface" role="alert">
+      <Callout.Icon>
+        <Zap size={16} />
+      </Callout.Icon>
+      <Callout.Text weight="bold">
         {apiError ? apiError.message : "Something went wrong"}
-        {apiError && apiError.status > 0 && <span className="font-normal"> (HTTP {apiError.status})</span>}
-      </p>
-      {apiError?.detail && <p className="mt-1">{apiError.detail}</p>}
-      {apiError?.errors && apiError.errors.length > 0 && (
-        <ul className="mt-2 list-disc pl-5">
-          {apiError.errors.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      )}
-      <button type="button" onClick={onRetry} className="mt-3 rounded border border-red-400 px-3 py-1 hover:bg-red-100 dark:hover:bg-red-900">
-        Try again
-      </button>
-    </div>
+        {apiError && apiError.status > 0 ? " (HTTP " + apiError.status + ")" : ""}
+      </Callout.Text>
+      {apiError?.detail && <Callout.Text>{apiError.detail}</Callout.Text>}
+      {apiError?.errors?.map((line) => (
+        <Callout.Text key={line}>• {line}</Callout.Text>
+      ))}
+      <Flex>
+        <Button size="1" variant="soft" color="red" onClick={onRetry}>
+          Try again
+        </Button>
+      </Flex>
+    </Callout.Root>
   );
 }

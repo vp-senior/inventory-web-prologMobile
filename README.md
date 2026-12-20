@@ -2,7 +2,9 @@
 
 A Next.js (React) front end for the [Inventory Aggregation API](https://github.com/vp-senior/inventory-api-prologMobile),
 a .NET 10 service on Azure App Service. It is a static export served by Azure Static Web Apps; all
-data is fetched in the browser.
+data is fetched in the browser. The UI is built with [Radix Themes](https://www.radix-ui.com/themes)
+(accessible components: segmented control, dialogs, tooltips, data lists, callouts, skeletons) in a
+dark theme, with Tailwind for layout and [Lucide](https://lucide.dev) icons.
 
 What it shows, one section each (sticky nav at the top):
 
@@ -18,6 +20,10 @@ What it shows, one section each (sticky nav at the top):
   health (`/healthz`) and how the two relate (release candidate, or the previous release kept for
   rollback). During a pipeline run you can watch the swap happen. The header badge shows the
   production build.
+- **Observability.** Browser telemetry goes to the same Application Insights resource as the API.
+  Every API call carries a W3C `traceparent` header, so the page view, the browser's call, the API's
+  request, its logs and its upstream calls share one operation id. The section shows this page's id
+  and a ready-to-paste KQL query, plus what is monitored (availability test, alerts, release annotations).
 - **Architecture.** What serves the page: Static Web Apps, App Service slots, Key Vault, Application
   Insights, GitHub Actions and the upstream API.
 
@@ -29,7 +35,9 @@ npm run dev        # http://localhost:3000
 ```
 
 The API URLs come from `NEXT_PUBLIC_API_BASE_URL` (production) and `NEXT_PUBLIC_API_STAGING_URL`
-at build time and default to the deployed slots. The
+at build time and default to the deployed slots. Browser telemetry is on only when
+`NEXT_PUBLIC_APPINSIGHTS_CONNECTION_STRING` is set; in CI it comes from the repository variable of
+the same name (it is not a secret: every visitor's browser receives it). The
 production slot lets `http://localhost:3000` through CORS, so `npm run dev` works against it; the
 staging card shows "Not responding" locally because staging only allows the deployed site.
 
@@ -46,7 +54,9 @@ secret. `public/staticwebapp.config.json` sets the fallback route and a few secu
 
 ## Layout
 
-- `src/app/page.tsx`: the page shell (server component, prerendered at build).
-- `src/components/`: the dashboard, cards, normalization panel and deployment badge (client components).
+- `src/app/layout.tsx`: fonts and the Radix `Theme` (dark, indigo accent).
+- `src/components/`: one component per section (`Hero`, `Overview`, `Normalization`, `Releases`,
+  `Observability`, `Architecture`) plus the chart, cards and shared pieces in `ui.tsx`.
+- `src/lib/telemetry.ts`: Application Insights in the browser, with W3C correlation to the API hosts.
 - `src/lib/api.ts`: response types and the fetch wrapper, which turns problem+json errors into `ApiError`.
 - `src/lib/useApi.ts`: a small loading hook that keeps the previous data on screen while new data loads.

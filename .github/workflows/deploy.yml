@@ -18,6 +18,8 @@ concurrency:
 env:
   # Inlined into the bundle at build time. The API allows this site's origin through CORS.
   NEXT_PUBLIC_API_BASE_URL: https://inventory-api-7f03.azurewebsites.net
+  # Browser telemetry. Not a secret (every visitor's browser receives it), so a repository variable.
+  NEXT_PUBLIC_APPINSIGHTS_CONNECTION_STRING: ${{ vars.NEXT_PUBLIC_APPINSIGHTS_CONNECTION_STRING }}
 
 jobs:
   build:

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { type DeploymentInfo, getJson, paths } from "./api";
+import { ensureTelemetry } from "./telemetry";
 
 export type SlotStatus = {
   checkedAt: Date;
@@ -10,11 +11,12 @@ export type SlotStatus = {
   durationMs: number;
 };
 
-/** Polls one App Service slot: which build it runs (/api/deployment) and whether it is healthy (/healthz). */
+/** Polls one App Service slot: which build it runs (/api/deployment) and whether it is alive (/healthz). */
 export function useSlotStatus(baseUrl: string, intervalMs = 15000) {
   const [status, setStatus] = useState<SlotStatus | null>(null);
 
   useEffect(() => {
+    ensureTelemetry();
     const controller = new AbortController();
     const { signal } = controller;
 
@@ -22,7 +24,7 @@ export function useSlotStatus(baseUrl: string, intervalMs = 15000) {
       const started = performance.now();
       const [info, health] = await Promise.allSettled([
         getJson<DeploymentInfo>(paths.deployment, { base: baseUrl, signal }),
-        fetch(`${baseUrl}${paths.health}`, { signal }).then((response) => response.ok),
+        fetch(baseUrl + paths.health, { signal }).then((response) => response.ok),
       ]);
       if (signal.aborted) return;
       setStatus({

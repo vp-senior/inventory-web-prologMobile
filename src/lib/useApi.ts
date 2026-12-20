@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { getJson } from "./api";
+import { ensureTelemetry } from "./telemetry";
 
 type Settled<T> = { key: string; data?: T; error?: unknown; startedAt: number; durationMs: number };
 
@@ -11,11 +12,12 @@ type Settled<T> = { key: string; data?: T; error?: unknown; startedAt: number; d
  * `startedAt` (epoch ms) and `durationMs` describe the request that produced `data`.
  */
 export function useApi<T>(path: string | null, attempt = 0) {
-  const key = path === null ? "" : `${path}#${attempt}`;
+  const key = path === null ? "" : path + "#" + attempt;
   const [settled, setSettled] = useState<Settled<T> | null>(null);
 
   useEffect(() => {
     if (path === null) return;
+    ensureTelemetry();
     const controller = new AbortController();
     const startedAt = Date.now();
     const started = performance.now();

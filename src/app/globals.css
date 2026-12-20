@@ -1,47 +1,143 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  color-scheme: dark;
+  --background: #05070d;
+  --foreground: #e2e8f0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
 
-/* Chart tokens: reference palette slot 1, stepped separately for the dark surface. */
-.viz {
-  --series-1: #257de0;
-  --text-primary: #191919;
-  --text-secondary: #666666;
-  --axis: #d4d4d8;
+/* Radix Themes typography uses the page's fonts. */
+.radix-themes {
+  --default-font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --heading-font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --code-font-family: var(--font-geist-mono), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  .viz {
-    --series-1: #338ced;
-    --text-primary: #efefef;
-    --text-secondary: #9c9c9c;
-    --axis: #3f3f46;
+/* Backdrop: soft colour glows and a fading grid behind everything. */
+.app-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60rem 40rem at 5% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
+    radial-gradient(50rem 32rem at 100% 0%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(50rem 30rem at 50% 115%, rgba(139, 92, 246, 0.12), transparent 60%);
+}
+
+.app-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
+}
+
+header,
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+.text-gradient {
+  background: linear-gradient(90deg, #a5b4fc 0%, #7dd3fc 50%, #67e8f9 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cards lift a little on hover. */
+.lift {
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 40px -12px rgba(99, 102, 241, 0.35);
+}
+
+.glow-card {
+  box-shadow:
+    0 0 0 1px rgba(129, 140, 248, 0.25),
+    0 30px 80px -20px rgba(79, 70, 229, 0.45);
+}
+
+.slot-green {
+  box-shadow: inset 0 2px 0 0 rgba(52, 211, 153, 0.7);
+}
+.slot-violet {
+  box-shadow: inset 0 2px 0 0 rgba(167, 139, 250, 0.7);
+}
+
+/* A moving highlight along a connector line: data flowing from left to right. */
+@keyframes flow {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 64px 0;
+  }
+}
+.flow-line {
+  background-color: rgba(129, 140, 248, 0.2);
+  background-image: linear-gradient(90deg, transparent 0, rgba(125, 211, 252, 0.95) 50%, transparent 100%);
+  background-size: 64px 100%;
+  background-repeat: repeat-x;
+  animation: flow 1.4s linear infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.rise {
+  animation: rise 0.7s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .flow-line,
+  .rise {
+    animation: none;
+  }
+  .lift:hover {
+    transform: none;
   }
 }
 
-html {
-  scroll-behavior: smooth;
+/* Chart tokens: reference palette slot 1 stepped for the dark surface (validated on #0b1020). */
+.viz {
+  --series-1: #338ced;
+  --text-primary: #e2e8f0;
+  --text-secondary: #94a3b8;
+  --axis: rgba(148, 163, 184, 0.3);
 }
