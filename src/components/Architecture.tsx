@@ -9,8 +9,8 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 import { Logo } from "./Logo";
 import { Section } from "./ui";
 
-type NodeId = "github" | "swa" | "browser" | "api" | "upstream" | "keyvault" | "insights";
-type Kind = "data" | "deploy" | "telemetry" | "secret";
+type NodeId = "github" | "swa" | "browser" | "api" | "redis" | "upstream" | "keyvault" | "insights";
+type Kind = "data" | "cache" | "deploy" | "telemetry" | "secret";
 
 const NODE_W = 216;
 const NODE_H = 84;
@@ -30,7 +30,11 @@ const nodes: Record<NodeId, { x: number; y: number; title: string; subtitle: str
   },
   api: {
     x: 560, y: 380, title: "App Service", subtitle: ".NET 10 · prod + staging", logo: "appService",
-    detail: "ASP.NET Core on .NET 10, Linux S1, with a production and a staging slot. Reads every upstream page, proves the dataset is complete, caches it for 5 minutes and aggregates it. It never returns a partial dataset.",
+    detail: "ASP.NET Core on .NET 10, Linux S1, with a production and a staging slot. Reads every upstream page, proves the dataset is complete and aggregates it. It never returns a partial dataset, and it never makes a caller wait for the upstream while a verified one exists.",
+  },
+  redis: {
+    x: 810, y: 250, title: "Managed Redis", subtitle: "Shared verified snapshot", logo: "redis",
+    detail: "Azure Managed Redis holds the last verified dataset for both slots and every instance, so a restart or a swap starts warm instead of spending 11 seconds on the upstream. Once the 5-minute freshness ends, the API serves that dataset at once and refreshes it in the background, claiming the refresh in Redis so only one instance calls the upstream. Signs in with managed identity; access keys are off.",
   },
   upstream: {
     x: 985, y: 380, title: "Upstream API", subtitle: "Third party · 5 req / 10 s",
@@ -48,6 +52,7 @@ const nodes: Record<NodeId, { x: number; y: number; title: string; subtitle: str
 
 const kinds: Record<Kind, { color: string; label: string }> = {
   data: { color: "var(--flow-data)", label: "Data" },
+  cache: { color: "var(--flow-cache)", label: "Cache" },
   deploy: { color: "var(--flow-deploy)", label: "Deployment" },
   telemetry: { color: "var(--flow-telemetry)", label: "Telemetry" },
   secret: { color: "var(--flow-secret)", label: "Secret" },
@@ -55,9 +60,10 @@ const kinds: Record<Kind, { color: string; label: string }> = {
 
 const edges: { id: string; from: NodeId; to: NodeId; kind: Kind; d: string; label: string; lx: number; ly: number; anchor: "start" | "middle" | "end" }[] = [
   { id: "e-github-swa", from: "github", to: "swa", kind: "deploy", d: "M 452 70 C 380 70, 310 120, 300 168", label: "deploy", lx: 395, ly: 58, anchor: "middle" },
-  { id: "e-github-api", from: "github", to: "api", kind: "deploy", d: "M 560 112 L 560 338", label: "staging → approve → swap", lx: 572, ly: 250, anchor: "start" },
+  { id: "e-github-api", from: "github", to: "api", kind: "deploy", d: "M 560 112 L 560 338", label: "staging → approve → swap", lx: 548, ly: 296, anchor: "end" },
   { id: "e-swa-browser", from: "swa", to: "browser", kind: "data", d: "M 250 252 C 230 300, 150 300, 140 338", label: "HTML + JS", lx: 165, ly: 292, anchor: "end" },
   { id: "e-browser-api", from: "browser", to: "api", kind: "data", d: "M 238 380 L 452 380", label: "GET /api · traceparent", lx: 345, ly: 368, anchor: "middle" },
+  { id: "e-api-redis", from: "api", to: "redis", kind: "cache", d: "M 632 338 C 644 290, 664 250, 702 250", label: "snapshot · Entra ID", lx: 664, ly: 318, anchor: "start" },
   { id: "e-api-upstream", from: "api", to: "upstream", kind: "data", d: "M 668 380 L 877 380", label: "8 paged calls", lx: 772, ly: 368, anchor: "middle" },
   { id: "e-keyvault-api", from: "keyvault", to: "api", kind: "secret", d: "M 692 550 C 640 545, 610 490, 600 422", label: "API key · managed identity", lx: 690, ly: 490, anchor: "start" },
   { id: "e-browser-insights", from: "browser", to: "insights", kind: "telemetry", d: "M 140 422 C 145 500, 180 550, 222 550", label: "page views, fetches", lx: 128, ly: 512, anchor: "end" },

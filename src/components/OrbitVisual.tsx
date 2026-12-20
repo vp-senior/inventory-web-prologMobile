@@ -4,7 +4,7 @@ import type { CSSProperties } from "react";
 import { cx } from "@/lib/cx";
 import { type LogoName, logos } from "@/lib/logos";
 
-const inner: LogoName[] = ["appService", "staticWebApps", "keyVault", "appInsights"];
+const inner: LogoName[] = ["appService", "staticWebApps", "redis", "keyVault", "appInsights"];
 const outer: LogoName[] = ["react", "nextjs", "dotnet", "radix", "githubActions", "openTelemetry"];
 
 function Ring({ names, inset, seconds, sizeClass, phase }: { names: LogoName[]; inset: string; seconds: number; sizeClass: string; phase: number }) {

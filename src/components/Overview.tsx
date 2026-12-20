@@ -63,7 +63,7 @@ export function Overview({
       ) : !shown.data ? (
         <Flex direction="column" gap="4">
           <Text size="2" color="gray">
-            Reading every page from the upstream API. A fresh read takes about 11 seconds because of its rate limit.
+            Loading the verified snapshot. Only when no snapshot exists yet does the API read every upstream page, which takes about 11 seconds because of its rate limit.
           </Text>
           <Grid columns={{ initial: "2", md: "5" }} gap="3">
             {Array.from({ length: 5 }, (_, index) => (

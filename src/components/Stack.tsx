@@ -7,12 +7,13 @@ import { GlowCard, Section } from "./ui";
 const azure: { name: LogoName; role: string }[] = [
   { name: "appService", role: "The API, with production and staging slots, Always On and swap warm-up" },
   { name: "staticWebApps", role: "This front end, served from a global edge" },
+  { name: "redis", role: "The verified dataset shared by both slots, so no caller waits 11 s" },
   { name: "keyVault", role: "The upstream key, read through managed identity" },
   { name: "appInsights", role: "Browser-to-upstream traces, logs, availability and alerts" },
 ];
 
 const tools: { name: LogoName; role: string }[] = [
-  { name: "dotnet", role: "ASP.NET Core API, Polly resilience, TimeProvider, 190 xUnit tests" },
+  { name: "dotnet", role: "ASP.NET Core API, Polly resilience, TimeProvider, 231 xUnit tests" },
   { name: "react", role: "Client components and hooks for live data and slot polling" },
   { name: "nextjs", role: "App Router, static export and Turbopack builds" },
   { name: "radix", role: "Accessible primitives: dialogs, tooltips, segmented control" },
@@ -34,7 +35,7 @@ export function Stack() {
               <Flex align="center" gap="2" mt="1">
                 <Logo name="microsoft" size={12} decorative />
                 <Text size="1" color="gray">
-                  One resource group, four services
+                  One resource group, five services
                 </Text>
               </Flex>
             </div>

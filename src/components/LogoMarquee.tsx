@@ -1,7 +1,7 @@
 import { type LogoName, logos } from "@/lib/logos";
 import { Logo } from "./Logo";
 
-const items: LogoName[] = ["microsoft", "azure", "appService", "staticWebApps", "keyVault", "appInsights", "dotnet", "openTelemetry", "react", "nextjs", "radix", "typescript", "tailwind", "githubActions"];
+const items: LogoName[] = ["microsoft", "azure", "appService", "staticWebApps", "redis", "keyVault", "appInsights", "dotnet", "openTelemetry", "react", "nextjs", "radix", "typescript", "tailwind", "githubActions"];
 
 function Row({ hidden = false }: { hidden?: boolean }) {
   return (

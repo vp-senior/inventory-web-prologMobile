@@ -10,6 +10,7 @@ export const logos = {
   staticWebApps: { src: "/logos/static-web-apps.png", label: "Azure Static Web Apps" },
   keyVault: { src: "/logos/key-vault.png", label: "Azure Key Vault" },
   appInsights: { src: "/logos/application-insights.png", label: "Application Insights" },
+  redis: { src: "/logos/azure-managed-redis.png", label: "Azure Managed Redis" },
   dotnet: { src: "/logos/dotnet.svg", label: ".NET 10" },
   react: { src: "/logos/react.svg", label: "React 19" },
   nextjs: { src: "/logos/nextjs.svg", label: "Next.js 16", className: "rounded-full ring-1 ring-black/10 dark:ring-white/50" },

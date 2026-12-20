@@ -70,6 +70,7 @@
   --diagram-glow: rgba(98, 158, 71, 0.45);
   --zone-label: #0369a1;
   --flow-data: #0284c7;
+  --flow-cache: #dc2626;
   --flow-deploy: #3f8f2a;
   --flow-telemetry: #7c3aed;
   --flow-secret: #d97706;
@@ -120,6 +121,7 @@
   --diagram-glow: rgba(121, 191, 92, 0.6);
   --zone-label: #7dd3fc;
   --flow-data: #38bdf8;
+  --flow-cache: #f87171;
   --flow-deploy: #79bf5c;
   --flow-telemetry: #a78bfa;
   --flow-secret: #fbbf24;
