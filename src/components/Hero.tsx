@@ -86,7 +86,13 @@ export function Hero({
           <DataList.Item>
             <DataList.Label minWidth="130px">Staging slot</DataList.Label>
             <DataList.Value>
-              {staging?.info ? <Text className="font-mono">v{staging.info.version}</Text> : <Skeleton width="80px" height="18px" />}
+              {staging?.info ? (
+                <Text className="font-mono">v{staging.info.version}</Text>
+              ) : staging ? (
+                <Text color="gray">not answering</Text>
+              ) : (
+                <Skeleton width="80px" height="18px" />
+              )}
             </DataList.Value>
           </DataList.Item>
           <DataList.Item>
