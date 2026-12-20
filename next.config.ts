@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Plain HTML/CSS/JS in out/, served by Azure Static Web Apps. All data is fetched in the browser.
+  output: "export",
+  // cacheComponents and partialPrefetching need a server, which a static export doesn't have.
   turbopack: {
     rules: {
       "*.css": {

@@ -1,36 +1,45 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Inventory Aggregation: web front end
 
-## Getting Started
+A Next.js (React) front end for the [Inventory Aggregation API](https://github.com/vp-senior/inventory-api-prologMobile),
+a .NET 10 service on Azure App Service. It is a static export served by Azure Static Web Apps; all
+data is fetched in the browser.
 
-First, run the development server:
+What it shows:
+
+- **The report.** Summary figures and one card per category (total value, available records, most
+  recently updated item, the items themselves), from `GET /api/inventory/categories`. Choosing a
+  category asks the API to filter (`?category=`).
+- **Normalization detail.** Every raw category spelling the upstream used, grouped under the canonical
+  category it maps to, with spaces drawn as dots, from `GET /api/inventory/normalization`. On the
+  real data that is 36 spellings of 6 categories. Discontinued is marked as left out of the report
+  because it has no stock.
+- **Which API build answers.** The badge in the header reads `GET /api/deployment`: the App Service
+  slot, version and commit. After a staging-to-production swap, the version changes there.
+
+## Run locally
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+The API URL comes from `NEXT_PUBLIC_API_BASE_URL` at build time and defaults to the deployed API. The
+API lets `http://localhost:3000` through CORS, so `npm run dev` works against it.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run lint
+npm run build      # static export in out/
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deployment
 
-## Learn More
+`.github/workflows/deploy.yml` lints and builds every pull request. On `main` it also deploys
+`out/` to Azure Static Web Apps (Free tier) with the `AZURE_STATIC_WEB_APPS_API_TOKEN` repository
+secret. `public/staticwebapp.config.json` sets the fallback route and a few security headers.
 
-To learn more about Next.js, take a look at the following resources:
+## Layout
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `src/app/page.tsx`: the page shell (server component, prerendered at build).
+- `src/components/`: the dashboard, cards, normalization panel and deployment badge (client components).
+- `src/lib/api.ts`: response types and the fetch wrapper, which turns problem+json errors into `ApiError`.
+- `src/lib/useApi.ts`: a small loading hook that keeps the previous data on screen while new data loads.
