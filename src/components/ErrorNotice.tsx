@@ -4,7 +4,7 @@ export function ErrorNotice({ error, onRetry }: { error: unknown; onRetry: () =>
   const apiError = error instanceof ApiError ? error : null;
 
   return (
-    <div role="alert" className="mt-4 rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
+    <div role="alert" className="rounded-lg border border-red-300 bg-red-50 p-4 text-sm text-red-900 dark:border-red-800 dark:bg-red-950 dark:text-red-100">
       <p className="font-semibold">
         {apiError ? apiError.message : "Something went wrong"}
         {apiError && apiError.status > 0 && <span className="font-normal"> (HTTP {apiError.status})</span>}

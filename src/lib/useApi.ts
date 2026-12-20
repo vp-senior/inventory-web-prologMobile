@@ -3,11 +3,12 @@
 import { useEffect, useState } from "react";
 import { getJson } from "./api";
 
-type Settled<T> = { key: string; data?: T; error?: unknown };
+type Settled<T> = { key: string; data?: T; error?: unknown; startedAt: number; durationMs: number };
 
 /**
  * Loads `path` from the API (nothing when it is null). While a new path loads, the previous
  * data stays available so the page doesn't jump; `loading` says it is out of date.
+ * `startedAt` (epoch ms) and `durationMs` describe the request that produced `data`.
  */
 export function useApi<T>(path: string | null, attempt = 0) {
   const key = path === null ? "" : `${path}#${attempt}`;
@@ -16,10 +17,12 @@ export function useApi<T>(path: string | null, attempt = 0) {
   useEffect(() => {
     if (path === null) return;
     const controller = new AbortController();
-    getJson<T>(path, controller.signal).then(
-      (data) => setSettled({ key, data }),
+    const startedAt = Date.now();
+    const started = performance.now();
+    getJson<T>(path, { signal: controller.signal }).then(
+      (data) => setSettled({ key, data, startedAt, durationMs: performance.now() - started }),
       (error) => {
-        if (!controller.signal.aborted) setSettled({ key, error });
+        if (!controller.signal.aborted) setSettled({ key, error, startedAt, durationMs: performance.now() - started });
       },
     );
     return () => controller.abort();
@@ -30,5 +33,7 @@ export function useApi<T>(path: string | null, attempt = 0) {
     data: settled?.data,
     error: current ? settled?.error : undefined,
     loading: path !== null && !current,
+    startedAt: settled?.startedAt,
+    durationMs: settled?.durationMs,
   };
 }

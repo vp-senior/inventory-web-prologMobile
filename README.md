@@ -4,17 +4,22 @@ A Next.js (React) front end for the [Inventory Aggregation API](https://github.c
 a .NET 10 service on Azure App Service. It is a static export served by Azure Static Web Apps; all
 data is fetched in the browser.
 
-What it shows:
+What it shows, one section each (sticky nav at the top):
 
-- **The report.** Summary figures and one card per category (total value, available records, most
-  recently updated item, the items themselves), from `GET /api/inventory/categories`. Choosing a
-  category asks the API to filter (`?category=`).
+- **Overview.** Summary tiles, an inventory-value-by-category bar chart (select a bar to filter) and
+  one card per category, from `GET /api/inventory/categories`. Choosing a category asks the API to
+  filter (`?category=`). A note says how the answer was produced: the API's cached snapshot and its
+  age, or a fresh read of every upstream page.
 - **Normalization detail.** Every raw category spelling the upstream used, grouped under the canonical
   category it maps to, with the padding that normalisation removes drawn as dots, from `GET /api/inventory/normalization`. On the
   real data that is 36 spellings of 6 categories. Discontinued is marked as left out of the report
   because it has no stock.
-- **Which API build answers.** The badge in the header reads `GET /api/deployment`: the App Service
-  slot, version and commit. After a staging-to-production swap, the version changes there.
+- **Releases.** Production and staging slots side by side, polled every 15 seconds: version, commit,
+  health (`/healthz`) and how the two relate (release candidate, or the previous release kept for
+  rollback). During a pipeline run you can watch the swap happen. The header badge shows the
+  production build.
+- **Architecture.** What serves the page: Static Web Apps, App Service slots, Key Vault, Application
+  Insights, GitHub Actions and the upstream API.
 
 ## Run locally
 
@@ -23,8 +28,10 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-The API URL comes from `NEXT_PUBLIC_API_BASE_URL` at build time and defaults to the deployed API. The
-API lets `http://localhost:3000` through CORS, so `npm run dev` works against it.
+The API URLs come from `NEXT_PUBLIC_API_BASE_URL` (production) and `NEXT_PUBLIC_API_STAGING_URL`
+at build time and default to the deployed slots. The
+production slot lets `http://localhost:3000` through CORS, so `npm run dev` works against it; the
+staging card shows "Not responding" locally because staging only allows the deployed site.
 
 ```bash
 npm run lint

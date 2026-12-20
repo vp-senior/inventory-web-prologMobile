@@ -11,7 +11,7 @@ export function DeploymentBadge() {
     return <span className="text-sm text-zinc-500">API deployment info unavailable</span>;
   }
   if (!data) {
-    return <span className="text-sm text-zinc-500">Checking API deployment...</span>;
+    return <span className="h-7 w-48 animate-pulse rounded-full bg-zinc-200 dark:bg-zinc-800" aria-label="Checking API deployment" />;
   }
 
   return (
@@ -20,8 +20,9 @@ export function DeploymentBadge() {
       target="_blank"
       rel="noreferrer"
       title={`Environment: ${data.environment}${data.commit ? `, commit ${data.commit}` : ""}`}
-      className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-700 hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+      className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3 py-1 text-sm text-zinc-700 shadow-sm hover:border-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
     >
+      <span className="h-2 w-2 rounded-full bg-emerald-500" aria-hidden />
       <span className="font-medium">API</span>
       <span className="rounded bg-zinc-100 px-1.5 py-0.5 font-mono text-xs dark:bg-zinc-800">{data.slot}</span>
       <span className="font-mono text-xs">v{data.version}</span>
