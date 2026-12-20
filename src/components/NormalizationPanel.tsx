@@ -22,7 +22,7 @@ export function NormalizationPanel({ reported }: { reported: Set<string> | null 
       </h2>
       <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-400">
         The upstream spells categories inconsistently. The API trims them, collapses spaces and applies title case before
-        grouping. Dots mark spaces in the raw values.
+        grouping. Dots mark the spaces that get removed.
       </p>
 
       {error ? (

@@ -10,7 +10,7 @@ What it shows:
   recently updated item, the items themselves), from `GET /api/inventory/categories`. Choosing a
   category asks the API to filter (`?category=`).
 - **Normalization detail.** Every raw category spelling the upstream used, grouped under the canonical
-  category it maps to, with spaces drawn as dots, from `GET /api/inventory/normalization`. On the
+  category it maps to, with the padding that normalisation removes drawn as dots, from `GET /api/inventory/normalization`. On the
   real data that is 36 spellings of 6 categories. Discontinued is marked as left out of the report
   because it has no stock.
 - **Which API build answers.** The badge in the header reads `GET /api/deployment`: the App Service

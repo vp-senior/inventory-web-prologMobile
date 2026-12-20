@@ -2,7 +2,7 @@ import { spellingParts } from "@/lib/format";
 
 const SPACE_MARK = "·";
 
-/** A category exactly as the source sent it, with each space drawn as a dot so padding is visible. */
+/** A category exactly as the source sent it, with the spaces normalisation removes drawn as dots. */
 export function RawSpelling({ spelling }: { spelling: string }) {
   return (
     <code
@@ -11,7 +11,7 @@ export function RawSpelling({ spelling }: { spelling: string }) {
     >
       <span className="text-zinc-400">&quot;</span>
       {spellingParts(spelling).map((part, index) =>
-        part.kind === "space" ? (
+        part.kind === "extra" ? (
           <span key={index} className="text-amber-600 dark:text-amber-400" aria-hidden>
             {SPACE_MARK.repeat(part.value.length)}
           </span>
