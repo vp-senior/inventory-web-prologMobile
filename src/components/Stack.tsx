@@ -41,7 +41,7 @@ export function Stack() {
           </Flex>
           <ul className="mt-6 space-y-3">
             {azure.map((service) => (
-              <li key={service.name} className="flex items-center gap-3 rounded-xl border border-white/5 bg-white/[0.02] p-3 transition-colors hover:border-sky-400/30 hover:bg-sky-400/5">
+              <li key={service.name} className="flex items-center gap-3 rounded-xl border border-line-soft bg-subtle p-3 transition-colors hover:border-brand-line hover:bg-brand-soft">
                 <Logo name={service.name} size={36} decorative />
                 <div>
                   <Text as="p" weight="bold" size="2">

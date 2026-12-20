@@ -7,12 +7,12 @@ export function Hero() {
   return (
     <section id="top" className="grid items-center gap-10 pt-12 pb-8 lg:grid-cols-[1.15fr_1fr] lg:pt-20">
       <div className="rise">
-        <span className="inline-flex items-center gap-2 rounded-full border border-sky-400/30 bg-sky-500/10 px-3 py-1 text-sm text-sky-100">
+        <span className="inline-flex items-center gap-2 rounded-full border border-brand-line bg-brand-soft px-3 py-1 text-sm text-fg-2">
           <Logo name="azure" size={16} decorative />
           Live on Microsoft Azure
-          <Sparkles size={14} className="text-sky-300" />
+          <Sparkles size={14} className="text-brand-strong" />
         </span>
-        <h1 className="mt-6 text-4xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl">
+        <h1 className="display-heading mt-6 font-display text-4xl leading-[1.05] font-semibold tracking-tight text-fg sm:text-6xl">
           Many inconsistent sources in.
           <br />
           <span className="text-gradient animate-gradient">One verified report out.</span>

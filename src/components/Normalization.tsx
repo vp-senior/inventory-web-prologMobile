@@ -39,7 +39,7 @@ export function Normalization({
         {rules.map((rule, index) => (
           <GlowCard key={rule.name} size="3">
             <Flex align="center" gap="3">
-              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 text-sm font-bold text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand to-brand-2 text-sm font-bold text-fg">
                 {index + 1}
               </span>
               <Box>
@@ -53,7 +53,7 @@ export function Normalization({
             </Flex>
             <Flex align="center" gap="2" mt="4" wrap="wrap">
               <RawSpelling spelling={rule.before} />
-              <ArrowRight size={14} className="text-slate-500" />
+              <ArrowRight size={14} className="text-muted" />
               <RawSpelling spelling={rule.after} tone="indigo" />
             </Flex>
           </GlowCard>
@@ -72,11 +72,11 @@ export function Normalization({
         ) : (
           <>
             <Flex align="baseline" gap="4" wrap="wrap">
-              <span className="text-6xl font-semibold tracking-tight text-white tabular-nums">{formatCount(data.rawSpellingCount)}</span>
+              <span className="text-6xl font-semibold tracking-tight text-fg tabular-nums">{formatCount(data.rawSpellingCount)}</span>
               <Text size="4" color="gray">
                 raw spellings
               </Text>
-              <ArrowRight size={32} className="self-center text-indigo-400" />
+              <ArrowRight size={32} className="self-center text-brand-strong" />
               <span className="text-gradient text-6xl font-semibold tracking-tight tabular-nums">{formatCount(data.canonicalCategoryCount)}</span>
               <Text size="4" color="gray">
                 canonical categories
@@ -95,7 +95,7 @@ export function Normalization({
                     key={category.category}
                     className={cx(
                       "grid gap-4 rounded-xl border p-4 transition-colors md:grid-cols-[1fr_5rem_15rem] md:items-center",
-                      highlighted ? "border-indigo-400/50 bg-indigo-500/10" : "border-white/5 bg-white/[0.015] hover:border-white/10",
+                      highlighted ? "border-brand-line bg-brand-soft" : "border-line-soft bg-subtle hover:border-line",
                     )}
                   >
                     <ul className="flex flex-wrap gap-2" aria-label={"Raw spellings of " + category.category}>
@@ -109,7 +109,7 @@ export function Normalization({
                       ))}
                     </ul>
                     <div className="hidden h-0.5 w-full rounded-full flow-line md:block" aria-hidden />
-                    <div className="rounded-lg border border-indigo-400/20 bg-indigo-500/10 px-4 py-3">
+                    <div className="rounded-lg border border-brand-line bg-brand-soft px-4 py-3">
                       <Flex justify="between" align="center" gap="2">
                         <Text weight="bold">{category.category}</Text>
                         {omitted ? (

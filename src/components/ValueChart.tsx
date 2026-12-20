@@ -54,7 +54,7 @@ export function ValueChart({ categories, selected, onSelect }: { categories: Cat
                   onClick={() => onSelect(isSelected ? "" : category.category)}
                   aria-pressed={isSelected}
                   aria-label={category.category + ": " + formatMoney(value) + ", " + category.availableRecordCount + " records. " + (isSelected ? "Selected; select again to show all." : "Select to filter.")}
-                  className="group relative block h-9 w-full cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-400"
+                  className="group relative block h-9 w-full cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
                 >
                   <span className="absolute inset-y-1 left-0 border-l border-[var(--axis)]" aria-hidden />
                   <span className="absolute inset-y-0 right-28 left-0 flex items-center" aria-hidden>

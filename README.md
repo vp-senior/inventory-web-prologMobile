@@ -31,6 +31,20 @@ What it shows, one section each (sticky nav at the top):
 Motion (orbit, logo strip, diagram packets, count-ups) is switched off for visitors who prefer
 reduced motion.
 
+### Themes
+
+Two themes, switched with the button in the header and remembered in `localStorage`; the first visit
+follows the system preference, and `?theme=light` or `?theme=dark` in the URL forces one (handy for
+sharing). Both use PrologMobile's green (`#79bf5c`) as the primary colour.
+
+- **Light** follows prologmobile.com: a pale grey page with white cards and soft shadows, uppercase
+  Barlow headings and buttons, Lato body text, and the green gradient band for the live status.
+- **Dark** is the original dark design: glows, glass cards and Geist.
+
+Colours are CSS variables (`src/app/globals.css`) exposed as Tailwind colours (`text-fg`,
+`bg-panel`, `border-line`, `text-brand-strong`, ...), so components don't hard-code either theme. The
+chart's green is stepped per theme so it passes the palette checks on both surfaces.
+
 ### Logos
 
 `public/logos/` holds the marks shown on the page. The Azure service icons are Microsoft's Azure

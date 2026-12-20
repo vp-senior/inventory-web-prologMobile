@@ -75,7 +75,7 @@ export function Observability() {
                   <Badge size="2" variant="surface" radius="full">
                     <Icon size={14} /> {step.label}
                   </Badge>
-                  {index < all.length - 1 && <ArrowRight size={14} className="text-slate-500" />}
+                  {index < all.length - 1 && <ArrowRight size={14} className="text-muted" />}
                 </Flex>
               );
             })}
@@ -102,7 +102,7 @@ export function Observability() {
                 Paste into Application Insights → Logs:
               </Text>
               <Box className="relative mt-2">
-                <pre className="overflow-x-auto rounded-lg border border-white/10 bg-black/40 p-4 font-mono text-xs leading-relaxed text-cyan-100">{query}</pre>
+                <pre className="overflow-x-auto rounded-lg border border-line bg-code p-4 font-mono text-xs leading-relaxed text-code-fg">{query}</pre>
                 <span className="absolute top-2 right-2">
                   <Tooltip content={copied === "query" ? "Copied" : "Copy query"}>
                     <IconButton size="1" variant="soft" color="gray" onClick={() => copy("query", query)} aria-label="Copy query">

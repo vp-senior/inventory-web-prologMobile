@@ -30,8 +30,8 @@ export function CategoryCard({ category, totalValue }: { category: Category; tot
         </Text>
       </Flex>
 
-      <Flex gap="3" align="start" mt="5" className="rounded-lg border border-white/5 bg-white/[0.02] p-3">
-        <Clock size={16} className="mt-0.5 text-slate-400" />
+      <Flex gap="3" align="start" mt="5" className="rounded-lg border border-line-soft bg-subtle p-3">
+        <Clock size={16} className="mt-0.5 text-muted" />
         <Box>
           <Text as="p" size="1" color="gray">
             Most recently updated
@@ -70,7 +70,7 @@ export function CategoryCard({ category, totalValue }: { category: Category; tot
               <Table.Body>
                 {category.items.map((item) => (
                   <Table.Row key={item.id}>
-                    <Table.Cell className="text-slate-400 tabular-nums">{item.id}</Table.Cell>
+                    <Table.Cell className="text-muted tabular-nums">{item.id}</Table.Cell>
                     <Table.RowHeaderCell>{item.name}</Table.RowHeaderCell>
                     <Table.Cell justify="end" className="tabular-nums">{formatMoney(item.price)}</Table.Cell>
                     <Table.Cell justify="end" className="tabular-nums">{formatCount(item.quantity)}</Table.Cell>

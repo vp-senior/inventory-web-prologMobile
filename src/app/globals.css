@@ -1,31 +1,182 @@
 @import "tailwindcss";
 
+/* dark: utilities follow the class on <html>, which the theme toggle sets. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--app-sans);
+  --font-display: var(--app-display);
   --font-mono: var(--font-geist-mono);
+  --color-page: var(--page);
+  --color-panel: var(--panel);
+  --color-subtle: var(--subtle);
+  --color-fg: var(--fg);
+  --color-fg-2: var(--fg-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-brand: var(--brand);
+  --color-brand-2: var(--brand-2);
+  --color-brand-strong: var(--brand-strong);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-line: var(--brand-line);
+  --color-code: var(--code-bg);
+  --color-code-fg: var(--code-fg);
 }
 
-:root {
+/* Light: PrologMobile's look. White cards on a pale grey page, near-black Barlow headings, grey
+   Lato text, and their green (#79bf5c) as the primary colour. */
+:root,
+.light {
+  color-scheme: light;
+  --page: #f4f6f2;
+  --panel: #ffffff;
+  --subtle: #f5f7f3;
+  --fg: #1c1f1a;
+  --fg-2: #333a30;
+  --muted: #5f675b;
+  --line: rgba(20, 40, 10, 0.12);
+  --line-soft: rgba(20, 40, 10, 0.07);
+  --brand: #79bf5c;
+  --brand-2: #3f8f2a;
+  --brand-strong: #3b7d26;
+  --brand-soft: rgba(121, 191, 92, 0.14);
+  --brand-line: rgba(98, 158, 71, 0.4);
+  --code-bg: #f1f5ee;
+  --code-fg: #1f3d17;
+  --app-sans: var(--font-lato);
+  --app-display: var(--font-barlow);
+  --backdrop:
+    radial-gradient(60rem 40rem at 5% -10%, rgba(121, 191, 92, 0.22), transparent 60%),
+    radial-gradient(50rem 32rem at 100% 0%, rgba(121, 191, 92, 0.1), transparent 60%);
+  --grid-line: rgba(20, 40, 10, 0.045);
+  --headline: linear-gradient(90deg, #79bf5c, #3f8f2a, #5a9e3e, #79bf5c);
+  --lift-shadow: 0 18px 40px -18px rgba(60, 110, 40, 0.35);
+  --glow-shadow: 0 0 0 1px rgba(98, 158, 71, 0.22), 0 24px 60px -26px rgba(60, 110, 40, 0.4);
+  --spot: rgba(121, 191, 92, 0.14);
+  --spot-ring: rgba(98, 158, 71, 0.35);
+  --flow-base: rgba(98, 158, 71, 0.22);
+  --flow-light: rgba(63, 143, 42, 0.9);
+  --orbit-glow-1: rgba(121, 191, 92, 0.28);
+  --orbit-glow-2: rgba(121, 191, 92, 0.08);
+  --orbit-center-shadow: 0 22px 50px -20px rgba(60, 110, 40, 0.5);
+  --diagram-node: #ffffff;
+  --diagram-stroke: rgba(20, 40, 10, 0.16);
+  --diagram-title: #1c1f1a;
+  --diagram-sub: #5f675b;
+  --diagram-label: #333a30;
+  --diagram-halo: #ffffff;
+  --diagram-active: #5a9e3e;
+  --diagram-glow: rgba(98, 158, 71, 0.45);
+  --zone-label: #0369a1;
+  --flow-data: #0284c7;
+  --flow-deploy: #3f8f2a;
+  --flow-telemetry: #7c3aed;
+  --flow-secret: #d97706;
+}
+
+/* Dark: the original dark design, with the PrologMobile green as its primary colour. */
+.dark {
   color-scheme: dark;
-  --background: #05070d;
-  --foreground: #e2e8f0;
+  --page: #05070d;
+  --panel: rgba(11, 16, 32, 0.88);
+  --subtle: rgba(255, 255, 255, 0.025);
+  --fg: #ffffff;
+  --fg-2: #e2e8f0;
+  --muted: #94a3b8;
+  --line: rgba(255, 255, 255, 0.1);
+  --line-soft: rgba(255, 255, 255, 0.05);
+  --brand: #79bf5c;
+  --brand-2: #2dd4bf;
+  --brand-strong: #a3dc88;
+  --brand-soft: rgba(121, 191, 92, 0.14);
+  --brand-line: rgba(121, 191, 92, 0.32);
+  --code-bg: rgba(0, 0, 0, 0.4);
+  --code-fg: #d9f99d;
+  --app-sans: var(--font-geist-sans);
+  --app-display: var(--font-geist-sans);
+  --backdrop:
+    radial-gradient(60rem 40rem at 5% -10%, rgba(121, 191, 92, 0.2), transparent 60%),
+    radial-gradient(50rem 32rem at 100% 0%, rgba(6, 182, 212, 0.14), transparent 60%),
+    radial-gradient(50rem 30rem at 50% 115%, rgba(139, 92, 246, 0.12), transparent 60%);
+  --grid-line: rgba(148, 163, 184, 0.05);
+  --headline: linear-gradient(90deg, #d9f99d, #79bf5c, #5eead4, #d9f99d);
+  --lift-shadow: 0 12px 40px -12px rgba(121, 191, 92, 0.3);
+  --glow-shadow: 0 0 0 1px rgba(121, 191, 92, 0.25), 0 30px 80px -20px rgba(60, 140, 50, 0.4);
+  --spot: rgba(121, 191, 92, 0.15);
+  --spot-ring: rgba(121, 191, 92, 0.3);
+  --flow-base: rgba(121, 191, 92, 0.22);
+  --flow-light: rgba(190, 242, 160, 0.95);
+  --orbit-glow-1: rgba(121, 191, 92, 0.24);
+  --orbit-glow-2: rgba(45, 212, 191, 0.12);
+  --orbit-center-shadow: 0 0 60px -10px rgba(121, 191, 92, 0.55);
+  --diagram-node: rgba(11, 16, 32, 0.92);
+  --diagram-stroke: rgba(148, 163, 184, 0.28);
+  --diagram-title: #e2e8f0;
+  --diagram-sub: #94a3b8;
+  --diagram-label: #cbd5e1;
+  --diagram-halo: #070a14;
+  --diagram-active: #a3dc88;
+  --diagram-glow: rgba(121, 191, 92, 0.6);
+  --zone-label: #7dd3fc;
+  --flow-data: #38bdf8;
+  --flow-deploy: #79bf5c;
+  --flow-telemetry: #a78bfa;
+  --flow-secret: #fbbf24;
 }
 
 html {
   scroll-behavior: smooth;
-  background: var(--background);
+  background: var(--page);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--page);
+  color: var(--fg-2);
+  font-family: var(--app-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Radix Themes typography uses the page's fonts. */
 .radix-themes {
-  --default-font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --heading-font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --default-font-family: var(--app-sans), ui-sans-serif, system-ui, sans-serif;
+  --heading-font-family: var(--app-display), ui-sans-serif, system-ui, sans-serif;
   --code-font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+/* Primary colour: the PrologMobile green, with dark text on it so labels stay readable. */
+html .radix-themes[data-accent-color] {
+  --accent-9: #79bf5c;
+  --accent-10: #6cb04f;
+  --accent-contrast: #0f2a0b;
+  --accent-indicator: #79bf5c;
+  --accent-track: #79bf5c;
+}
+html:not(.dark) .radix-themes[data-accent-color] {
+  --accent-11: #3b7d26;
+  --accent-12: #1d3a13;
+}
+html.dark .radix-themes[data-accent-color] {
+  --accent-11: #a3dc88;
+  --accent-12: #e3f7d8;
+}
+
+/* Light theme details taken from prologmobile.com: uppercase Barlow headings and buttons, soft card
+   shadows, square-ish buttons. */
+.light .display-heading {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.005em;
+}
+.light .rt-Button:not(.rt-variant-ghost) {
+  font-family: var(--font-barlow), sans-serif;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-radius: 3px;
+}
+.light .rt-Card {
+  box-shadow:
+    0 1px 2px rgba(16, 24, 40, 0.04),
+    0 14px 34px -18px rgba(16, 24, 40, 0.2);
 }
 
 /* Backdrop: soft colour glows and a fading grid behind everything. */
@@ -34,10 +185,7 @@ body {
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background:
-    radial-gradient(60rem 40rem at 5% -10%, rgba(99, 102, 241, 0.22), transparent 60%),
-    radial-gradient(50rem 32rem at 100% 0%, rgba(6, 182, 212, 0.14), transparent 60%),
-    radial-gradient(50rem 30rem at 50% 115%, rgba(139, 92, 246, 0.12), transparent 60%);
+  background: var(--backdrop);
 }
 
 .app-grid {
@@ -46,8 +194,8 @@ body {
   z-index: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 80%);
 }
@@ -60,10 +208,20 @@ footer {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #a5b4fc 0%, #7dd3fc 50%, #67e8f9 100%);
+  background-image: var(--headline);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+.animate-gradient {
+  animation: gradient-pan 8s linear infinite;
 }
 
 /* Cards lift a little on hover. */
@@ -74,13 +232,22 @@ footer {
 }
 .lift:hover {
   transform: translateY(-2px);
-  box-shadow: 0 12px 40px -12px rgba(99, 102, 241, 0.35);
+  box-shadow: var(--lift-shadow);
 }
 
 .glow-card {
-  box-shadow:
-    0 0 0 1px rgba(129, 140, 248, 0.25),
-    0 30px 80px -20px rgba(79, 70, 229, 0.45);
+  box-shadow: var(--glow-shadow);
+}
+
+/* In light mode the live strip is a PrologMobile green band with white text. */
+.light .live-strip {
+  --fg: #ffffff;
+  --muted: rgba(255, 255, 255, 0.82);
+  --line: rgba(255, 255, 255, 0.2);
+  --line-soft: rgba(255, 255, 255, 0.18);
+  --brand-strong: #e3f7d8;
+  background: linear-gradient(115deg, #6aae4c 0%, #3f8a2e 55%, #22561c 100%);
+  border-color: transparent;
 }
 
 .slot-green {
@@ -88,6 +255,19 @@ footer {
 }
 .slot-violet {
   box-shadow: inset 0 2px 0 0 rgba(167, 139, 250, 0.7);
+}
+
+.azure-card {
+  background: radial-gradient(120% 80% at 0% 0%, rgba(56, 189, 248, 0.12), transparent 60%);
+  box-shadow:
+    0 0 0 1px rgba(56, 189, 248, 0.25),
+    0 30px 80px -30px rgba(14, 116, 230, 0.5);
+}
+.light .azure-card {
+  background: radial-gradient(120% 80% at 0% 0%, rgba(14, 116, 230, 0.07), transparent 60%), #ffffff;
+  box-shadow:
+    0 0 0 1px rgba(14, 116, 230, 0.18),
+    0 24px 60px -30px rgba(14, 116, 230, 0.35);
 }
 
 /* A moving highlight along a connector line: data flowing from left to right. */
@@ -100,8 +280,8 @@ footer {
   }
 }
 .flow-line {
-  background-color: rgba(129, 140, 248, 0.2);
-  background-image: linear-gradient(90deg, transparent 0, rgba(125, 211, 252, 0.95) 50%, transparent 100%);
+  background-color: var(--flow-base);
+  background-image: linear-gradient(90deg, transparent 0, var(--flow-light) 50%, transparent 100%);
   background-size: 64px 100%;
   background-repeat: repeat-x;
   animation: flow 1.4s linear infinite;
@@ -161,6 +341,10 @@ footer {
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
+.light .marquee li {
+  background: #ffffff;
+  box-shadow: 0 6px 18px -12px rgba(16, 24, 40, 0.25);
+}
 
 /* A light that follows the pointer across a card. */
 .spotlight {
@@ -175,29 +359,11 @@ footer {
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.3s;
-  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(129, 140, 248, 0.16), transparent 45%);
-  box-shadow: inset 0 0 0 1px rgba(129, 140, 248, 0.25);
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), var(--spot), transparent 45%);
+  box-shadow: inset 0 0 0 1px var(--spot-ring);
 }
 .spotlight:hover::after {
   opacity: 1;
-}
-
-@keyframes gradient-pan {
-  to {
-    background-position: 200% center;
-  }
-}
-.animate-gradient {
-  background-size: 200% auto;
-  background-image: linear-gradient(90deg, #a5b4fc, #7dd3fc, #67e8f9, #a5b4fc);
-  animation: gradient-pan 8s linear infinite;
-}
-
-.azure-card {
-  background: radial-gradient(120% 80% at 0% 0%, rgba(56, 189, 248, 0.12), transparent 60%);
-  box-shadow:
-    0 0 0 1px rgba(56, 189, 248, 0.25),
-    0 30px 80px -30px rgba(14, 116, 230, 0.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -210,6 +376,9 @@ footer {
   .orbit-ring .orbit-counter,
   .animate-gradient {
     animation: none;
+  }
+  .lift:hover {
+    transform: none;
   }
   .marquee {
     mask-image: none;
@@ -225,15 +394,16 @@ footer {
   .marquee-dup {
     display: none;
   }
-  .lift:hover {
-    transform: none;
-  }
 }
 
-/* Chart tokens: reference palette slot 1 stepped for the dark surface (validated on #0b1020). */
+/* Chart tokens. One series, so one colour: the brand green, stepped per theme so it passes the
+   palette validator (dark #6cb04f on #0b1020, light #5a9e3e on #ffffff). */
 .viz {
-  --series-1: #338ced;
-  --text-primary: #e2e8f0;
-  --text-secondary: #94a3b8;
-  --axis: rgba(148, 163, 184, 0.3);
+  --series-1: #5a9e3e;
+  --text-primary: var(--fg-2);
+  --text-secondary: var(--muted);
+  --axis: var(--line);
+}
+.dark .viz {
+  --series-1: #6cb04f;
 }

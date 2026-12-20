@@ -47,10 +47,10 @@ const nodes: Record<NodeId, { x: number; y: number; title: string; subtitle: str
 };
 
 const kinds: Record<Kind, { color: string; label: string }> = {
-  data: { color: "#38bdf8", label: "Data" },
-  deploy: { color: "#34d399", label: "Deployment" },
-  telemetry: { color: "#a78bfa", label: "Telemetry" },
-  secret: { color: "#fbbf24", label: "Secret" },
+  data: { color: "var(--flow-data)", label: "Data" },
+  deploy: { color: "var(--flow-deploy)", label: "Deployment" },
+  telemetry: { color: "var(--flow-telemetry)", label: "Telemetry" },
+  secret: { color: "var(--flow-secret)", label: "Secret" },
 };
 
 const edges: { id: string; from: NodeId; to: NodeId; kind: Kind; d: string; label: string; lx: number; ly: number; anchor: "start" | "middle" | "end" }[] = [
@@ -77,21 +77,21 @@ function DiagramNode({ id, active, onActivate }: { id: NodeId; active: boolean; 
       onFocus={() => onActivate(id)}
       onClick={() => onActivate(id)}
       className="cursor-pointer outline-none"
-      style={{ filter: active ? "drop-shadow(0 0 14px rgba(99,102,241,0.65))" : undefined, transition: "filter 0.2s" }}
+      style={{ filter: active ? "drop-shadow(0 0 14px var(--diagram-glow))" : undefined, transition: "filter 0.2s" }}
     >
-      <rect width={NODE_W} height={NODE_H} rx={16} fill="rgba(11,16,32,0.92)" stroke={active ? "#818cf8" : "rgba(148,163,184,0.28)"} strokeWidth={active ? 2 : 1} />
+      <rect width={NODE_W} height={NODE_H} rx={16} style={{ fill: "var(--diagram-node)", stroke: active ? "var(--diagram-active)" : "var(--diagram-stroke)" }} strokeWidth={active ? 2 : 1} />
       {node.logo ? (
         <image href={logos[node.logo].src} x={16} y={22} width={40} height={40} />
       ) : (
         <>
-          <rect x={16} y={22} width={40} height={40} rx={10} fill="rgba(251,191,36,0.15)" />
-          <Database x={24} y={30} size={24} color="#fcd34d" />
+          <rect x={16} y={22} width={40} height={40} rx={10} fill="rgba(251,191,36,0.18)" />
+          <Database x={24} y={30} size={24} color="var(--flow-secret)" />
         </>
       )}
-      <text x={68} y={38} fontSize={15} fontWeight={600} fill="#e2e8f0">
+      <text x={68} y={38} fontSize={15} fontWeight={600} style={{ fill: "var(--diagram-title)" }}>
         {node.title}
       </text>
-      <text x={68} y={58} fontSize={12} fill="#94a3b8">
+      <text x={68} y={58} fontSize={12} style={{ fill: "var(--diagram-sub)" }}>
         {node.subtitle}
       </text>
     </g>
@@ -139,8 +139,8 @@ export function Architecture() {
               </radialGradient>
             </defs>
             <rect x={190} y={150} width={740} height={450} rx={28} fill="url(#azure-zone)" stroke="rgba(56,189,248,0.18)" strokeDasharray="4 6" />
-            <image href={logos.azure.src} x={208} y={164} width={18} height={18} />
-            <text x={232} y={178} fontSize={12} fill="#7dd3fc">
+            <image href={logos.azure.src} x={808} y={164} width={18} height={18} />
+            <text x={832} y={178} fontSize={12} style={{ fill: "var(--zone-label)" }}>
               Microsoft Azure
             </text>
 
@@ -149,13 +149,13 @@ export function Architecture() {
               const color = kinds[edge.kind].color;
               return (
                 <g key={edge.id} style={{ opacity: touches ? 1 : 0.12, transition: "opacity 0.25s" }}>
-                  <path id={edge.id} d={edge.d} fill="none" stroke={color} strokeOpacity={0.5} strokeWidth={2} strokeDasharray={edge.kind === "deploy" ? "6 6" : undefined} />
-                  <text x={edge.lx} y={edge.ly} fontSize={12} fill="#cbd5e1" textAnchor={edge.anchor} paintOrder="stroke" stroke="#070a14" strokeWidth={5}>
+                  <path id={edge.id} d={edge.d} fill="none" style={{ stroke: color }} strokeOpacity={0.55} strokeWidth={2} strokeDasharray={edge.kind === "deploy" ? "6 6" : undefined} />
+                  <text x={edge.lx} y={edge.ly} fontSize={12} textAnchor={edge.anchor} paintOrder="stroke" strokeWidth={5} style={{ fill: "var(--diagram-label)", stroke: "var(--diagram-halo)" }}>
                     {edge.label}
                   </text>
                   {!reduced &&
                     [0, 1].map((k) => (
-                      <circle key={k} r={4} fill={color} style={{ filter: "drop-shadow(0 0 4px " + color + ")" }}>
+                      <circle key={k} r={4} style={{ fill: color, filter: "drop-shadow(0 0 4px " + color + ")" }}>
                         <animateMotion dur="2.8s" begin={"-" + k * 1.4 + "s"} repeatCount="indefinite">
                           <mpath href={"#" + edge.id} />
                         </animateMotion>
@@ -171,10 +171,10 @@ export function Architecture() {
           </svg>
         </ScrollArea>
 
-        <div className="mt-2 min-h-[92px] rounded-xl border border-white/5 bg-white/[0.02] p-4" aria-live="polite">
+        <div className="mt-2 min-h-[92px] rounded-xl border border-line-soft bg-subtle p-4" aria-live="polite">
           {selected ? (
             <Flex gap="3" align="start">
-              {selected.logo ? <Logo name={selected.logo} size={32} decorative /> : <Database size={28} className="text-amber-300" />}
+              {selected.logo ? <Logo name={selected.logo} size={32} decorative /> : <Database size={28} className="text-amber-600 dark:text-amber-300" />}
               <div>
                 <Text as="p" weight="bold">
                   {selected.title} <Badge variant="soft" color="gray" ml="1">{selected.subtitle}</Badge>
@@ -186,7 +186,7 @@ export function Architecture() {
             </Flex>
           ) : (
             <Flex gap="3" align="center" className="h-full">
-              <MousePointerClick size={20} className="text-indigo-300" />
+              <MousePointerClick size={20} className="text-brand-strong" />
               <Text size="2" color="gray">
                 Hover, focus or tap a component to see what it does. Source:{" "}
                 <Link href={API_REPO_URL} target="_blank" rel="noreferrer">

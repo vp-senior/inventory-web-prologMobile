@@ -45,7 +45,7 @@ export function Releases({ production, staging }: { production: SlotStatus | nul
             return (
               <li key={step.label} className="relative flex items-center gap-3 sm:flex-col sm:text-center">
                 {index < pipeline.length - 1 && <span className="absolute top-5 left-[calc(50%+1.75rem)] hidden h-0.5 w-[calc(100%-3.5rem)] flow-line sm:block" aria-hidden />}
-                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-indigo-400/30 bg-indigo-500/15 text-indigo-200">
+                <span className="relative z-10 flex h-10 w-10 items-center justify-center rounded-full border border-brand-line bg-brand-soft text-brand-strong">
                   <Icon size={18} />
                 </span>
                 <Text size="2" weight="medium">
@@ -62,7 +62,7 @@ export function Releases({ production, staging }: { production: SlotStatus | nul
         <SlotCard name="Staging" tone="violet" baseUrl={API_STAGING_URL} status={staging} />
       </Grid>
 
-      <Callout.Root mt="4" variant="surface" color="indigo">
+      <Callout.Root mt="4" variant="surface" color="grass">
         <Callout.Icon>
           <RefreshCw size={16} />
         </Callout.Icon>
@@ -106,7 +106,7 @@ function SlotCard({ name, tone, baseUrl, status }: { name: string; tone: "green"
         <Skeleton height="120px" mt="4" />
       ) : info ? (
         <>
-          <Text as="p" mt="4" className={cx("font-mono text-5xl font-semibold tracking-tight", tone === "green" ? "text-emerald-300" : "text-violet-300")}>
+          <Text as="p" mt="4" className={cx("font-mono text-5xl font-semibold tracking-tight", tone === "green" ? "text-emerald-600 dark:text-emerald-300" : "text-violet-600 dark:text-violet-300")}>
             v{info.version}
           </Text>
           <DataList.Root mt="4" size="2">

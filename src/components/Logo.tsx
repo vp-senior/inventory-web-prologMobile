@@ -21,7 +21,7 @@ export function Logo({ name, size = 24, decorative = false, className }: { name:
 export function LogoTile({ name, size = 44, decorative = false, className }: { name: LogoName; size?: number; decorative?: boolean; className?: string }) {
   return (
     <span
-      className={cx("inline-flex shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] shadow-inner shadow-white/5 backdrop-blur", className)}
+      className={cx("inline-flex shrink-0 items-center justify-center rounded-xl border border-line bg-subtle shadow-inner dark:shadow-white/5 backdrop-blur", className)}
       style={{ width: size, height: size }}
     >
       <Logo name={name} size={Math.round(size * 0.6)} decorative={decorative} />
