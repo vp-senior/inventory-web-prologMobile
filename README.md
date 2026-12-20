@@ -24,8 +24,19 @@ What it shows, one section each (sticky nav at the top):
   Every API call carries a W3C `traceparent` header, so the page view, the browser's call, the API's
   request, its logs and its upstream calls share one operation id. The section shows this page's id
   and a ready-to-paste KQL query, plus what is monitored (availability test, alerts, release annotations).
-- **Architecture.** What serves the page: Static Web Apps, App Service slots, Key Vault, Application
+- **Hero and live strip.** An orbit of the stack around Azure (pauses on hover), a one-line live
+  status of both slots and the dataset, and a scrolling strip of the technologies used. What serves the page: Static Web Apps, App Service slots, Key Vault, Application
   Insights, GitHub Actions and the upstream API.
+
+Motion (orbit, logo strip, diagram packets, count-ups) is switched off for visitors who prefer
+reduced motion.
+
+### Logos
+
+`public/logos/` holds the marks shown on the page. The Azure service icons are Microsoft's Azure
+architecture icons; the Microsoft, Azure and React marks come from Wikimedia Commons, Next.js from
+devicon, and .NET, GitHub Actions, OpenTelemetry, TypeScript and Tailwind CSS from Simple Icons. Each
+is a trademark of its owner and is used only to name the technology.
 
 ## Run locally
 

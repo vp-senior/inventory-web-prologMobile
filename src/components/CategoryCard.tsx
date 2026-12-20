@@ -1,15 +1,16 @@
 "use client";
 
-import { Badge, Box, Button, Card, Dialog, Flex, Heading, Progress, ScrollArea, Table, Text } from "@radix-ui/themes";
+import { Badge, Box, Button, Dialog, Flex, Heading, Progress, ScrollArea, Table, Text } from "@radix-ui/themes";
 import { Clock } from "lucide-react";
 import type { Category } from "@/lib/api";
 import { formatCount, formatMoney, formatPercent, formatUtc } from "@/lib/format";
+import { GlowCard } from "./ui";
 
 export function CategoryCard({ category, totalValue }: { category: Category; totalValue: number }) {
   const share = totalValue > 0 ? category.totalInventoryValue / totalValue : 0;
 
   return (
-    <Card size="3" className="lift">
+    <GlowCard size="3">
       <Flex justify="between" align="start" gap="2">
         <Heading size="4">{category.category}</Heading>
         <Badge variant="soft" radius="full">
@@ -88,6 +89,6 @@ export function CategoryCard({ category, totalValue }: { category: Category; tot
           </Flex>
         </Dialog.Content>
       </Dialog.Root>
-    </Card>
+    </GlowCard>
   );
 }

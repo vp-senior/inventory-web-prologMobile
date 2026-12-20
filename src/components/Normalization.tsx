@@ -7,7 +7,7 @@ import { cx } from "@/lib/cx";
 import { formatCount } from "@/lib/format";
 import { ErrorNotice } from "./ErrorNotice";
 import { RawSpelling } from "./RawSpelling";
-import { Section } from "./ui";
+import { GlowCard, Section } from "./ui";
 
 const rules = [
   { name: "Trim", detail: "Leading and trailing spaces go.", before: "  toys ", after: "toys" },
@@ -37,7 +37,7 @@ export function Normalization({
     >
       <Grid columns={{ initial: "1", md: "3" }} gap="4">
         {rules.map((rule, index) => (
-          <Card key={rule.name} size="3" className="lift">
+          <GlowCard key={rule.name} size="3">
             <Flex align="center" gap="3">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-cyan-400 text-sm font-bold text-white">
                 {index + 1}
@@ -56,7 +56,7 @@ export function Normalization({
               <ArrowRight size={14} className="text-slate-500" />
               <RawSpelling spelling={rule.after} tone="indigo" />
             </Flex>
-          </Card>
+          </GlowCard>
         ))}
       </Grid>
 

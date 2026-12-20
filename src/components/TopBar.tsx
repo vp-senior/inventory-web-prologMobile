@@ -4,6 +4,7 @@ import { Badge, Button, Flex, Text, Tooltip } from "@radix-ui/themes";
 import { Boxes } from "lucide-react";
 import { API_BASE_URL, paths } from "@/lib/api";
 import type { SlotStatus } from "@/lib/useSlotStatus";
+import { Logo } from "./Logo";
 import { LiveDot } from "./ui";
 
 const links = [
@@ -12,6 +13,7 @@ const links = [
   { href: "#releases", label: "Releases" },
   { href: "#observability", label: "Observability" },
   { href: "#architecture", label: "Architecture" },
+  { href: "#stack", label: "Stack" },
 ];
 
 export function TopBar({ production }: { production: SlotStatus | null }) {
@@ -42,6 +44,7 @@ export function TopBar({ production }: { production: SlotStatus | null }) {
             <a href={API_BASE_URL + paths.deployment} target="_blank" rel="noreferrer">
               <Badge size="2" radius="full" variant="surface" color={production?.healthy ? "green" : "red"}>
                 <LiveDot tone={production?.healthy ? "green" : "red"} />
+                <Logo name="azure" size={12} decorative />
                 API {info.slot} · v{info.version}
               </Badge>
             </a>

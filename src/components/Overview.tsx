@@ -1,6 +1,6 @@
 "use client";
 
-import { Card, Flex, Grid, ScrollArea, SegmentedControl, Skeleton, Text } from "@radix-ui/themes";
+import { Flex, Grid, ScrollArea, SegmentedControl, Skeleton, Text } from "@radix-ui/themes";
 import { Boxes, CircleCheck, Database, Layers, Package } from "lucide-react";
 import type { ReactNode } from "react";
 import type { CategoriesResponse } from "@/lib/api";
@@ -9,7 +9,7 @@ import { useCountUp } from "@/lib/useCountUp";
 import { CategoryCard } from "./CategoryCard";
 import { ErrorNotice } from "./ErrorNotice";
 import { ResponseTiming } from "./ResponseTiming";
-import { IconTile, Section } from "./ui";
+import { GlowCard, IconTile, Section } from "./ui";
 import { ValueChart } from "./ValueChart";
 
 type Loaded = { data?: CategoriesResponse; error?: unknown; loading: boolean; startedAt?: number; durationMs?: number };
@@ -123,7 +123,7 @@ function Kpi({
   const animated = useCountUp(value);
   const shownValue = Number.isInteger(value) ? Math.round(animated) : animated;
   return (
-    <Card size="2" className="lift">
+    <GlowCard size="2">
       <Flex align="center" gap="2">
         <IconTile tone={tone}>{icon}</IconTile>
         <Text size="2" color="gray">
@@ -136,6 +136,6 @@ function Kpi({
       <Text as="p" size="1" color="gray">
         {note}
       </Text>
-    </Card>
+    </GlowCard>
   );
 }

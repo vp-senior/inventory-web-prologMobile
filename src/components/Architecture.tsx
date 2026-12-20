@@ -1,96 +1,206 @@
-import { Badge, Card, Flex, Grid, Link, Text } from "@radix-ui/themes";
-import { Activity, ArrowDown, Cloud, Database, GitBranch, Globe, KeyRound, Server } from "lucide-react";
-import type { ReactNode } from "react";
+"use client";
+
+import { Badge, Card, Flex, Link, ScrollArea, Text } from "@radix-ui/themes";
+import { Database, MousePointerClick } from "lucide-react";
+import { useState } from "react";
 import { API_REPO_URL, WEB_REPO_URL } from "@/lib/api";
-import { IconTile, Section } from "./ui";
+import { type LogoName, logos } from "@/lib/logos";
+import { useReducedMotion } from "@/lib/useReducedMotion";
+import { Logo } from "./Logo";
+import { Section } from "./ui";
 
-function Node({ icon, tone, title, subtitle, children }: { icon: ReactNode; tone: "indigo" | "cyan" | "violet" | "amber" | "green" | "gray"; title: string; subtitle: string; children?: ReactNode }) {
+type NodeId = "github" | "swa" | "browser" | "api" | "upstream" | "keyvault" | "insights";
+type Kind = "data" | "deploy" | "telemetry" | "secret";
+
+const NODE_W = 216;
+const NODE_H = 84;
+
+const nodes: Record<NodeId, { x: number; y: number; title: string; subtitle: string; logo?: LogoName; detail: string }> = {
+  github: {
+    x: 560, y: 70, title: "GitHub Actions", subtitle: "CI/CD · OIDC to Azure", logo: "githubActions",
+    detail: "Builds, tests and deploys both repositories. Signs in to Azure with OIDC, so no password is stored. The API goes to the staging slot, is smoke-tested there, and is swapped into production after an approval.",
+  },
+  swa: {
+    x: 300, y: 210, title: "Static Web Apps", subtitle: "Next.js static export", logo: "staticWebApps",
+    detail: "Serves this front end, a Next.js static export, from a global edge on the Free tier. Deployed by GitHub Actions on every push to main.",
+  },
+  browser: {
+    x: 130, y: 380, title: "This page", subtitle: "React 19 · Radix UI", logo: "react",
+    detail: "React 19 rendered by Next.js 16 and styled with Radix UI. It calls the API straight from the browser; CORS lets only this site in, with the W3C trace headers that link its calls to the server side.",
+  },
+  api: {
+    x: 560, y: 380, title: "App Service", subtitle: ".NET 10 · prod + staging", logo: "appService",
+    detail: "ASP.NET Core on .NET 10, Linux S1, with a production and a staging slot. Reads every upstream page, proves the dataset is complete, caches it for 5 minutes and aggregates it. It never returns a partial dataset.",
+  },
+  upstream: {
+    x: 985, y: 380, title: "Upstream API", subtitle: "Third party · 5 req / 10 s",
+    detail: "The source inventory API: paginated, rate limited to 5 requests per 10 seconds, with inconsistent category spellings and a repeated record on even pages.",
+  },
+  keyvault: {
+    x: 800, y: 550, title: "Key Vault", subtitle: "Upstream API key", logo: "keyVault",
+    detail: "Holds the upstream API key. Each slot reads it with its own managed identity through a Key Vault reference, so the key is in neither the code, the app settings nor GitHub.",
+  },
+  insights: {
+    x: 330, y: 550, title: "Application Insights", subtitle: "Traces · logs · alerts", logo: "appInsights",
+    detail: "One resource for browser and API telemetry: page views, requests, upstream dependencies, structured logs, an availability test, alerts and release annotations, joined by W3C trace context.",
+  },
+};
+
+const kinds: Record<Kind, { color: string; label: string }> = {
+  data: { color: "#38bdf8", label: "Data" },
+  deploy: { color: "#34d399", label: "Deployment" },
+  telemetry: { color: "#a78bfa", label: "Telemetry" },
+  secret: { color: "#fbbf24", label: "Secret" },
+};
+
+const edges: { id: string; from: NodeId; to: NodeId; kind: Kind; d: string; label: string; lx: number; ly: number; anchor: "start" | "middle" | "end" }[] = [
+  { id: "e-github-swa", from: "github", to: "swa", kind: "deploy", d: "M 452 70 C 380 70, 310 120, 300 168", label: "deploy", lx: 395, ly: 58, anchor: "middle" },
+  { id: "e-github-api", from: "github", to: "api", kind: "deploy", d: "M 560 112 L 560 338", label: "staging → approve → swap", lx: 572, ly: 250, anchor: "start" },
+  { id: "e-swa-browser", from: "swa", to: "browser", kind: "data", d: "M 250 252 C 230 300, 150 300, 140 338", label: "HTML + JS", lx: 165, ly: 292, anchor: "end" },
+  { id: "e-browser-api", from: "browser", to: "api", kind: "data", d: "M 238 380 L 452 380", label: "GET /api · traceparent", lx: 345, ly: 368, anchor: "middle" },
+  { id: "e-api-upstream", from: "api", to: "upstream", kind: "data", d: "M 668 380 L 877 380", label: "8 paged calls", lx: 772, ly: 368, anchor: "middle" },
+  { id: "e-keyvault-api", from: "keyvault", to: "api", kind: "secret", d: "M 692 550 C 640 545, 610 490, 600 422", label: "API key · managed identity", lx: 690, ly: 490, anchor: "start" },
+  { id: "e-browser-insights", from: "browser", to: "insights", kind: "telemetry", d: "M 140 422 C 145 500, 180 550, 222 550", label: "page views, fetches", lx: 128, ly: 512, anchor: "end" },
+  { id: "e-api-insights", from: "api", to: "insights", kind: "telemetry", d: "M 520 422 C 505 500, 480 545, 438 550", label: "requests, logs, dependencies", lx: 498, ly: 470, anchor: "end" },
+];
+
+function DiagramNode({ id, active, onActivate }: { id: NodeId; active: boolean; onActivate: (id: NodeId | null) => void }) {
+  const node = nodes[id];
   return (
-    <Card size="3" className="lift h-full">
-      <Flex align="center" gap="3">
-        <IconTile tone={tone}>{icon}</IconTile>
-        <div>
-          <Text as="p" weight="bold">
-            {title}
-          </Text>
-          <Text as="p" size="1" color="gray">
-            {subtitle}
-          </Text>
-        </div>
-      </Flex>
-      {children && (
-        <Text as="div" size="2" color="gray" mt="3">
-          {children}
-        </Text>
+    <g
+      transform={"translate(" + (node.x - NODE_W / 2) + " " + (node.y - NODE_H / 2) + ")"}
+      tabIndex={0}
+      role="button"
+      aria-label={node.title + ": " + node.detail}
+      aria-pressed={active}
+      onMouseEnter={() => onActivate(id)}
+      onFocus={() => onActivate(id)}
+      onClick={() => onActivate(id)}
+      className="cursor-pointer outline-none"
+      style={{ filter: active ? "drop-shadow(0 0 14px rgba(99,102,241,0.65))" : undefined, transition: "filter 0.2s" }}
+    >
+      <rect width={NODE_W} height={NODE_H} rx={16} fill="rgba(11,16,32,0.92)" stroke={active ? "#818cf8" : "rgba(148,163,184,0.28)"} strokeWidth={active ? 2 : 1} />
+      {node.logo ? (
+        <image href={logos[node.logo].src} x={16} y={22} width={40} height={40} />
+      ) : (
+        <>
+          <rect x={16} y={22} width={40} height={40} rx={10} fill="rgba(251,191,36,0.15)" />
+          <Database x={24} y={30} size={24} color="#fcd34d" />
+        </>
       )}
-    </Card>
-  );
-}
-
-function Connector({ label }: { label: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center gap-1 py-1 lg:px-1" aria-hidden>
-      <ArrowDown size={18} className="text-slate-500 lg:hidden" />
-      <span className="hidden h-0.5 w-14 rounded-full flow-line lg:block" />
-      <Text size="1" color="gray" className="text-center whitespace-nowrap">
-        {label}
-      </Text>
-    </div>
+      <text x={68} y={38} fontSize={15} fontWeight={600} fill="#e2e8f0">
+        {node.title}
+      </text>
+      <text x={68} y={58} fontSize={12} fill="#94a3b8">
+        {node.subtitle}
+      </text>
+    </g>
   );
 }
 
 export function Architecture() {
+  const [active, setActive] = useState<NodeId | null>(null);
+  const reduced = useReducedMotion();
+  const selected = active ? nodes[active] : null;
+
   return (
     <Section
       id="architecture"
       eyebrow="Architecture"
       title="What serves this page"
-      description="Everything except the upstream Inventory API runs in Microsoft Azure, and both repositories deploy themselves through GitHub Actions."
+      description="Everything except the upstream Inventory API runs in Microsoft Azure, and both repositories deploy themselves through GitHub Actions. Hover or tap a component to follow its connections."
     >
-      <div className="grid items-stretch gap-2 lg:grid-cols-[1fr_auto_1fr_auto_1.35fr_auto_1fr]">
-        <Node icon={<Globe size={18} />} tone="gray" title="Browser" subtitle="React 19 + Radix UI">
-          Calls the API directly; CORS allows only this site and the trace headers.
-        </Node>
-        <Connector label="HTTPS" />
-        <Node icon={<Cloud size={18} />} tone="indigo" title="Static Web Apps" subtitle="Next.js 16 static export">
-          Free tier, deployed from{" "}
-          <Link href={WEB_REPO_URL} target="_blank" rel="noreferrer">
-            the web repo
-          </Link>
-          .
-        </Node>
-        <Connector label="JSON" />
-        <Node icon={<Server size={18} />} tone="indigo" title="App Service" subtitle=".NET 10 Web API · Linux S1">
-          <Flex gap="2" mb="2">
-            <Badge color="green" variant="soft">
-              production
-            </Badge>
-            <Badge color="violet" variant="soft">
-              staging
-            </Badge>
+      <Card size="3" className="overflow-hidden">
+        <Flex gap="4" wrap="wrap" mb="3" justify="between" align="center">
+          <Flex gap="4" wrap="wrap">
+            {(Object.keys(kinds) as Kind[]).map((kind) => (
+              <Flex key={kind} align="center" gap="2">
+                <span className="h-2.5 w-2.5 rounded-full" style={{ background: kinds[kind].color }} aria-hidden />
+                <Text size="1" color="gray">
+                  {kinds[kind].label}
+                </Text>
+              </Flex>
+            ))}
           </Flex>
-          Pages, verifies, caches for 5 minutes and aggregates. Fails closed: never a partial dataset.
-        </Node>
-        <Connector label="8 paged calls" />
-        <Node icon={<Database size={18} />} tone="amber" title="Upstream API" subtitle="Third party · 5 requests / 10 s">
-          Inconsistent category spellings and a repeated record on even pages.
-        </Node>
-      </div>
+          <Flex align="center" gap="2">
+            <Logo name="microsoft" size={14} decorative />
+            <Text size="1" color="gray">
+              Microsoft Azure · rg-inventory-demo
+            </Text>
+          </Flex>
+        </Flex>
 
-      <Grid columns={{ initial: "1", md: "3" }} gap="4" mt="4">
-        <Node icon={<KeyRound size={18} />} tone="violet" title="Key Vault" subtitle="Upstream API key">
-          Read through each slot&apos;s managed identity. No secret in code, settings or GitHub.
-        </Node>
-        <Node icon={<Activity size={18} />} tone="cyan" title="Application Insights" subtitle="Azure Monitor · OpenTelemetry">
-          Browser and API telemetry in one place: requests, dependencies, logs, availability and alerts.
-        </Node>
-        <Node icon={<GitBranch size={18} />} tone="green" title="GitHub Actions" subtitle="CI/CD for both repositories">
-          Signs in to Azure with OIDC, so no password is stored.{" "}
-          <Link href={API_REPO_URL} target="_blank" rel="noreferrer">
-            API repo
-          </Link>
-        </Node>
-      </Grid>
+        <ScrollArea type="auto" scrollbars="horizontal">
+          <svg viewBox="0 0 1120 610" className="block w-full min-w-[860px]" role="group" aria-label="Architecture diagram" onMouseLeave={() => setActive(null)}>
+            <defs>
+              <radialGradient id="azure-zone" cx="60%" cy="55%" r="60%">
+                <stop offset="0" stopColor="rgba(56,189,248,0.10)" />
+                <stop offset="1" stopColor="rgba(56,189,248,0)" />
+              </radialGradient>
+            </defs>
+            <rect x={190} y={150} width={740} height={450} rx={28} fill="url(#azure-zone)" stroke="rgba(56,189,248,0.18)" strokeDasharray="4 6" />
+            <image href={logos.azure.src} x={208} y={164} width={18} height={18} />
+            <text x={232} y={178} fontSize={12} fill="#7dd3fc">
+              Microsoft Azure
+            </text>
+
+            {edges.map((edge) => {
+              const touches = active === null || edge.from === active || edge.to === active;
+              const color = kinds[edge.kind].color;
+              return (
+                <g key={edge.id} style={{ opacity: touches ? 1 : 0.12, transition: "opacity 0.25s" }}>
+                  <path id={edge.id} d={edge.d} fill="none" stroke={color} strokeOpacity={0.5} strokeWidth={2} strokeDasharray={edge.kind === "deploy" ? "6 6" : undefined} />
+                  <text x={edge.lx} y={edge.ly} fontSize={12} fill="#cbd5e1" textAnchor={edge.anchor} paintOrder="stroke" stroke="#070a14" strokeWidth={5}>
+                    {edge.label}
+                  </text>
+                  {!reduced &&
+                    [0, 1].map((k) => (
+                      <circle key={k} r={4} fill={color} style={{ filter: "drop-shadow(0 0 4px " + color + ")" }}>
+                        <animateMotion dur="2.8s" begin={"-" + k * 1.4 + "s"} repeatCount="indefinite">
+                          <mpath href={"#" + edge.id} />
+                        </animateMotion>
+                      </circle>
+                    ))}
+                </g>
+              );
+            })}
+
+            {(Object.keys(nodes) as NodeId[]).map((id) => (
+              <DiagramNode key={id} id={id} active={active === id} onActivate={setActive} />
+            ))}
+          </svg>
+        </ScrollArea>
+
+        <div className="mt-2 min-h-[92px] rounded-xl border border-white/5 bg-white/[0.02] p-4" aria-live="polite">
+          {selected ? (
+            <Flex gap="3" align="start">
+              {selected.logo ? <Logo name={selected.logo} size={32} decorative /> : <Database size={28} className="text-amber-300" />}
+              <div>
+                <Text as="p" weight="bold">
+                  {selected.title} <Badge variant="soft" color="gray" ml="1">{selected.subtitle}</Badge>
+                </Text>
+                <Text as="p" size="2" color="gray" mt="1">
+                  {selected.detail}
+                </Text>
+              </div>
+            </Flex>
+          ) : (
+            <Flex gap="3" align="center" className="h-full">
+              <MousePointerClick size={20} className="text-indigo-300" />
+              <Text size="2" color="gray">
+                Hover, focus or tap a component to see what it does. Source:{" "}
+                <Link href={API_REPO_URL} target="_blank" rel="noreferrer">
+                  API
+                </Link>{" "}
+                ·{" "}
+                <Link href={WEB_REPO_URL} target="_blank" rel="noreferrer">
+                  web
+                </Link>
+              </Text>
+            </Flex>
+          )}
+        </div>
+      </Card>
     </Section>
   );
 }

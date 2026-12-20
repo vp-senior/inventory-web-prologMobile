@@ -4,6 +4,7 @@ import { Badge, Box, Callout, Card, Code, Flex, Grid, Heading, IconButton, Text,
 import { Activity, ArrowRight, Bell, Check, Copy, FileCode, Globe, Radar, Server, Timer } from "lucide-react";
 import { useEffect, useState } from "react";
 import { currentOperationId, telemetryEnabled } from "@/lib/telemetry";
+import { Logo } from "./Logo";
 import { IconTile, Section } from "./ui";
 
 const monitors = [
@@ -57,7 +58,10 @@ export function Observability() {
     >
       <Grid columns={{ initial: "1", lg: "2" }} gap="4">
         <Card size="3">
-          <Heading size="4">Trace this page</Heading>
+          <Flex align="center" gap="2">
+            <Logo name="appInsights" size={24} decorative />
+            <Heading size="4">Trace this page</Heading>
+          </Flex>
           <Flex align="center" gap="2" mt="4" wrap="wrap">
             {[
               { icon: Globe, label: "Browser" },
@@ -116,7 +120,10 @@ export function Observability() {
         </Card>
 
         <Card size="3">
-          <Heading size="4">What is monitored</Heading>
+          <Flex align="center" gap="2">
+            <Logo name="openTelemetry" size={22} decorative />
+            <Heading size="4">What is monitored</Heading>
+          </Flex>
           <ul className="mt-4 space-y-4">
             {monitors.map((monitor) => {
               const Icon = monitor.icon;

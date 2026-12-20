@@ -6,6 +6,7 @@ import { API_BASE_URL, API_REPO_URL, API_STAGING_URL, compareVersions, paths } f
 import { cx } from "@/lib/cx";
 import { formatClock, formatDuration } from "@/lib/format";
 import type { SlotStatus } from "@/lib/useSlotStatus";
+import { Logo } from "./Logo";
 import { LiveDot, Section } from "./ui";
 
 const pipeline = [
@@ -32,6 +33,12 @@ export function Releases({ production, staging }: { production: SlotStatus | nul
       }
     >
       <Card size="3" mb="4">
+        <Flex align="center" gap="2" mb="4">
+          <Logo name="githubActions" size={18} decorative />
+          <Text size="2" weight="medium">
+            GitHub Actions · deploy.yml
+          </Text>
+        </Flex>
         <ol className="grid gap-3 sm:grid-cols-5">
           {pipeline.map((step, index) => {
             const Icon = step.icon;
@@ -83,7 +90,10 @@ function SlotCard({ name, tone, baseUrl, status }: { name: string; tone: "green"
   return (
     <Card size="3" className={cx("relative overflow-hidden", tone === "green" ? "slot-green" : "slot-violet")}>
       <Flex justify="between" align="center">
-        <Heading size="4">{name}</Heading>
+        <Flex align="center" gap="2">
+          <Logo name="appService" size={24} decorative />
+          <Heading size="4">{name}</Heading>
+        </Flex>
         {status && (
           <Badge color={status.healthy ? "green" : "red"} variant="soft" radius="full">
             <LiveDot tone={status.healthy ? "green" : "red"} />

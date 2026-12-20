@@ -1,4 +1,4 @@
-import { Badge, Flex, Heading, Text } from "@radix-ui/themes";
+import { Badge, Card, Flex, Heading, Text } from "@radix-ui/themes";
 import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 
@@ -61,6 +61,17 @@ export function LiveDot({ tone = "green" }: { tone?: "green" | "amber" | "red" |
       <span className={cx("absolute inline-flex h-full w-full animate-ping rounded-full opacity-60", colors[tone])} />
       <span className={cx("relative inline-flex h-2 w-2 rounded-full", colors[tone])} />
     </span>
+  );
+}
+
+/** A card with a soft light that follows the pointer (see the spotlight handler in App). */
+export function GlowCard({ children, size = "3", className }: { children: ReactNode; size?: "1" | "2" | "3" | "4"; className?: string }) {
+  return (
+    <div className={cx("spotlight lift h-full", className)}>
+      <Card size={size} className="h-full">
+        {children}
+      </Card>
+    </div>
   );
 }
 
